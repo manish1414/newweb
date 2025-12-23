@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Morning Gorgeous</title>
+
+  <!-- Google Font for Calligraphy -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fde2e4, #f9c5d1, #fbc2eb);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      max-width: 500px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .card img {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 18px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: #b1124d;
+      text-shadow: 2px 2px 8px rgba(177, 18, 77, 0.3);
+      animation: floatText 3s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatText {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    /* Soft floating hearts */
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: floatUp 8s linear infinite;
+      opacity: 0.6;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: pink;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -9px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      from {
+        bottom: -20px;
+        opacity: 0;
+      }
+      50% {
+        opacity: 0.6;
+      }
+      to {
+        bottom: 110%;
+        opacity: 0;
+      }
+    }
+  
+
+    .card-container {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      position: relative;
+    }
+
+    .bouquet-card {
+      transition: transform 0.8s ease;
+    }
+
+    .surprise-card {
+      width: 120px;
+      height: 160px;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: glowJump 2s infinite;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .surprise-card span {
+      font-size: 2.5rem;
+    }
+
+    @keyframes glowJump {
+      0%, 100% { transform: translateY(0); box-shadow: 0 0 20px rgba(255,105,180,0.8); }
+      50% { transform: translateY(-8px); box-shadow: 0 0 35px rgba(255,105,180,1); }
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .love-card {
+      background: white;
+      padding: 30px;
+      border-radius: 24px;
+      max-width: 420px;
+      text-align: center;
+      animation: popIn 0.6s ease;
+    }
+
+    .love-card h2 {
+      color: #b1124d;
+      margin: 15px 0;
+    }
+
+    .love-card p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .jump-photo {
+      width: 160px;
+      height: auto;
+      border-radius: 50%;
+      animation: jump 1.2s infinite;
+      margin-bottom: 15px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .kisses {
+      font-size: 2rem;
+      animation: floatText 2s infinite;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes jump {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+  
+
+    /* Mobile perfection */
+    @media (max-width: 600px) {
+      body {
+        padding: 20px;
+      }
+
+      .card-container {
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+      }
+
+      .surprise-card {
+        width: 100px;
+        height: 140px;
+      }
+
+      .love-card {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .jump-photo {
+        width: 130px;
+      }
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      margin: 20px 0;
+    }
+
+    .countdown span {
+      background: #fde2e4;
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .countdown-text {
+      color: #b1124d;
+      font-weight: bold;
+    }
+
+  
+
+    .see-you {
+      margin-top: 12px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      color: #b1124d;
+      animation: fadeIn 2s ease;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <div class="card bouquet-card" id="bouquetCard">
+      <img src="flower.jpg" alt="Beautiful bouquet" />
+      <h1>Good Morning Gorgeous</h1>
+    </div>
+
+    <!-- Clickable Surprise Card -->
+    <div class="surprise-card" id="surpriseCard" onclick="openLoveCard()">
+      <span>💌</span>
+      <p>Tap me</p>
+    </div>
+  </div>
+
+  <!-- Love Card Modal -->
+  <div class="overlay" id="overlay">
+    <div class="love-card" id="loveCard">
+      <div class="page page-1 active">
+        <img src="CBB14DBF-D05E-45C9-A0B9-332749CE3886.jpeg" alt="Manish smiling" class="jump-photo" style="display:block; margin: 0 auto 15px;" />
+        <h2>It’s me, Manish ❤️</h2>
+        <p>
+          I hope you are feeling better this morning. I wish I was there to take care of you.
+          I love you more than anything. I miss you so much and I am counting down the hours
+          until I can hug you again.
+        </p>
+        <button onclick="nextPage()">Next 💋</button>
+      </div>
+
+      <div class="page page-2">
+        <h2>All the kisses for you 😘</h2>
+        <div class="kisses">💋 💋 💋 💋 💋 💋 💋 💋 💋 💋 💋 💋 💋 💋 💋</div>
+        <button onclick="nextPageToCountdown()">Next ⏳</button>
+      </div>
+
+      <div class="page page-3">
+        <h2>Counting down until I hug you 🤍</h2>
+        <div class="countdown" id="countdown"></div>
+        <p class="countdown-text">December 31st • 11:00 AM</p>
+        <p class="see-you">See you soon, my love 🤍</p>
+        <button onclick="closeLoveCard()">Close ❤️</button>
+      </div>
+        <button onclick="closeLoveCard()">Close ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating hearts -->
+  <div class="heart" style="left: 15%; animation-delay: 0s;"></div>
+  <div class="heart" style="left: 35%; animation-delay: 2s;"></div>
+  <div class="heart" style="left: 55%; animation-delay: 4s;"></div>
+  <div class="heart" style="left: 75%; animation-delay: 6s;"></div>
+
+
+
+<script>
+  function openLoveCard() {
+    document.getElementById('overlay').style.display = 'flex';
+    document.querySelector('.page-1').classList.add('active');
+  }
+
+  function nextPage() {
+    document.querySelector('.page-1').classList.remove('active');
+    document.querySelector('.page-2').classList.add('active');
+  }
+
+  function nextPageToCountdown() {
+    document.querySelector('.page-2').classList.remove('active');
+    document.querySelector('.page-3').classList.add('active');
+  }
+
+  function closeLoveCard() {
+    document.getElementById('overlay').style.display = 'none';
+    document.querySelector('.page-2').classList.remove('active');
+    document.querySelector('.page-1').classList.add('active');
+  }
+
+
+  const targetDate = new Date('December 31, 2025 11:00:00').getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById('countdown').innerHTML = `
+      <span>${days}d</span>
+      <span>${hours}h</span>
+      <span>${minutes}m</span>
+    `;
+  }, 1000);
+
+</script>
+
+</body>
+</html>
